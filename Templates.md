@@ -9,9 +9,9 @@ A template is simply a folder containing a `nutella.json` file which contains al
 
 ### Bot templates
 In addition to this a bot template is characterized by three shell scripts that are used by nutella download dependencies, compile and run the template:
-- dependencies: this script is optional and takes care of downloading the dependencies of the project (i.e. `gem install`, `mvn install`, `npm install`)
-- compile: this script is optional and compiles the bots that require this step (i.e. `mvn compile/package`)
-- run: this script is mandatory and stars the bot. See #6 for more details on how to write startup scripts.
+- _dependencies_: this script is optional and takes care of downloading the dependencies of the project (i.e. `gem install`, `mvn install`, `npm install`)
+- _compile_: this script is optional and compiles the bots that require this step (i.e. `mvn compile/package`)
+- _run_: this script is mandatory and stars the bot. See #6 for more details on how to write startup scripts.
 Nutella will only run the scripts that it finds.
 
 ### Interface templates
