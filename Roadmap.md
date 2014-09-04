@@ -1,4 +1,4 @@
-### Milestone 1
+### Milestone 1 - Basic nutella
 1. ~~Develop basic nutella command line interface~~
 1. ~~Develop basic commands to start/stop projects~~
 1. ~~Design basic nutella project and templates structure~~
@@ -7,18 +7,19 @@
 Completed on 8/27/2014 with release of [nutella_framework gem](https://rubygems.org/gems/nutella_framework) version 0.1.0
 
 
-### Milestone 2
+### Milestone 2 - First complete nutella project
+1. ~~Develop `simple-ruby-mqtt-client`~~
+1. Use 1 to develop `nutella_lib.rb` for client side applications
+1. Use 2 to develop/refine basic-ruby-bot.
+1. Run 3 using nutella in order to test the nutella command line and the communication between components. 
 1. Write tutorial on how to use nutella to create and run a new project
+
+
+### Milestone 3 - nutellification
 1. Nutellify the Toronto stack and demonstrate how nutella works for running and monitoring a collection of bots
 1. Write tutorial on how to "nutellify" stuff
 
-
-### Milestone 3
-1. Develop `simple-ruby-mqtt-client`
-1. Use 1 to develop `nutella-rb` for client side applications
-1. Use 2 to develop/refine basic-ruby-bot.
-1. Run 3 using nutella in order to test the nutella command line and the communication between components. 
-
+***
 
 ### Milestone 4
 Once we have a basic communication infrastructure in place we can start developing the higher level functions. 
