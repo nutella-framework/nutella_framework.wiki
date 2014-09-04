@@ -1,0 +1,62 @@
+The nutella command line interface is used to create, run and interact with nutella projects. The general syntax to do this is: `nutella <command> <parameters>`. In this page we are going to provide a detailed description of all available commands available in nutella.
+
+#### new
+This command is used to create new projects.
+```
+nutella new <project_name>
+``` 
+Creates a new folder `project_name` in the current directory and initializes it with all the files necessary for you to get started.
+
+
+#### install
+This command is used to install templates into the current project. 
+[Templates](Templates) are boilerplate code which simplifies the creation of new bots and interfaces. (see the [nutella glossary page](Nutella-glossary) for more details) What this command really does is simply to "copy" the template into the proper folder, inside the `bots` or `interfaces` folders, in the current project.
+
+```
+nutella install <template_name> [<destination_folder>]
+```
+Installs a template from the [nutella templates database](Templates#templates-database). Simply specify the name of the template. If the destination folder is specified the template will be copied inside that folder. Examples: `nutella install basic-ruby-bot` or, with destination folder, `nutella install basic-ruby-bot my-awesome-bot`
+
+```
+nutella install <template_folder> [<destination_folder>]
+``` 
+Installs a template from a local file. Specify the absolute path of the template. If the destination folder is specified the template will be copied inside that folder. Example: `nutella install /Users/tebemis/code/basic-ruby-bot`
+```
+nutella install <template_git_repo_url> [<destination_folder>]
+``` 
+Installs a template from a remote git repository. Specify the URL of the git repo. If the destination folder is specified the template will be copied inside that folder. Example: `nutella install https://github.com/nutella-framework/basic-ruby-bot.git`.
+
+Note: the `<destination_folder>` option is useful whenever you want to have multiple copies of a certain template in your project. This becomes handy if, for instance, we are trying to create two different bots from the same template. Example: `nutella install basic-ruby-bot my-awesome-bot` and `nutella install basic-ruby-bot my-awesome-bot-2`.
+
+#### start
+This command is used to start an instance of the current project.
+```
+nutella start [<run_id>]
+```
+Creates and starts an instance of the current project. If `run_id` is not specified it will be set to the project name. The command will compile (if necessary) and start all the bots in the project (by executing their `dependencies`, `compile` and `startup` scripts) together with the internal broker (if used). Once an instance of the current project has been created and started you can monitor it using [tmux](http://tmux.sourceforge.net/) simply doing `tmux attach -t <run_id>`. This will launch the tmux session associated with this particular running instance of the project.
+
+#### runs
+This command lists all the running instances of a certain project.
+```
+nutella runs 
+```
+
+#### stop
+This command is used to stop an instance of the current project.
+
+## Additional commands
+In addition to commands used to interact with projects, nutella provides a set of additional commands that allow to interact with nutella itself.
+
+#### help
+Displays a list of all commands and a brief description of their purpose.
+
+#### checkup
+Used to verify that all the dependencies required by nutella have been installed. 
+- `nutella checkup` will show you all the missing/installed dependencies with their version. In the future this command will also take care of installing missing dependencies but for now this is it.
+
+#### broker
+This command allows to interact with the [MQTT broker](http://en.wikipedia.org/wiki/MQTT) that nutella uses for all its communications. 
+- `nutella broker` will print out the name of the broker being used at the moment. `localhost` means that nutella is using the internal broker that ships with the framework. `[running]` means that the broker is (surprise!) running and `[stopped] means that the broker is (surprise again!) stopped.
+- `nutella broker set <broker hostname>` Sets the hostname of the broker to be used by nutella. Setting the hostname to `localhost` will trigger the use of the internal broker shipping with nutella.
+- `nutella broker start` Starts the broker.
+- `nutella broker stop` Stops the broker.
