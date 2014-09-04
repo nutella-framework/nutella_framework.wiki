@@ -3,9 +3,12 @@ The nutella command line interface is used to create, run and interact with nute
 **Commands**
 - [new](Nutella-Command-Line-Interface#new)
 - [install](Nutella-Command-Line-Interface#install)
-- [start](Nutella-Command-Line-Interface#install)
-- [runs](Nutella-Command-Line-Interface#install)
-- [stop](Nutella-Command-Line-Interface#install)
+- [start](Nutella-Command-Line-Interface#start)
+- [runs](Nutella-Command-Line-Interface#runs)
+- [stop](Nutella-Command-Line-Interface#stop)
+- [help](Nutella-Command-Line-Interface#help)
+- [checkup](Nutella-Command-Line-Interface#checkup)
+- [broker](Nutella-Command-Line-Interface#broker)
 
 #### new
 This command is used to create new projects.
@@ -47,9 +50,22 @@ This command lists all the running instances of a certain project.
 ```
 nutella runs 
 ```
+Shows the list of all the running instances (i.e. runs) for the current project.
+
+
+```
+nutella runs --all
+```
+Shows the list of all instances of _all projects_ associated with nutella.
+
 
 #### stop
 This command is used to stop an instance of the current project.
+```
+nutella stop [<run_id>]
+```
+Creates and starts an instance of the current project. If `run_id` is not specified it will be set to the project name. The command will terminate all the bots in the project, the internal broker (if not in use by any other project) and destroy the tmux session associated with this particular project instance.
+
 
 ## Additional commands
 In addition to commands used to interact with projects, nutella provides a set of additional commands that allow to interact with nutella itself.
