@@ -1,6 +1,11 @@
 The nutella command line interface is used to create, run and interact with nutella projects. The general syntax to do this is: `nutella <command> <parameters>`. In this page we are going to provide a detailed description of all available commands available in nutella.
 
-[[_TOC_]]
+**Commands**
+- [new](Nutella-Command-Line-Interface#new)
+- [install](Nutella-Command-Line-Interface#install)
+- [start](Nutella-Command-Line-Interface#install)
+- [runs](Nutella-Command-Line-Interface#install)
+- [stop](Nutella-Command-Line-Interface#install)
 
 #### new
 This command is used to create new projects.
