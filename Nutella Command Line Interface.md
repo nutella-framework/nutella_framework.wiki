@@ -5,12 +5,15 @@ This command is used to create new projects.
 - `nutella new <project_name>` will create a new folder `project_name` in the current folder and create all the files necessary to get you started.
 
 #### install
-This command is used to install templates. 
-Templates are boilerplate code which simplify the creation of new bots and interfaces. (see the [nutella glossary page](Nutella-glossary) for more details) 
-- `nutella install <template_name> 
-- `nutella install <template_folder>
-- `nutella install <template_git_repo>
-
+This command is used to install templates into the current project. 
+[Templates](Templates) are boilerplate code which simplifies the creation of new bots and interfaces. (see the [nutella glossary page](Nutella-glossary) for more details) What this command really does is simply to "copy" the template into the proper folder in the current project.
+```
+nutella install <template_name> [<destination_folder>]
+```
+Installs a template from the [nutella templates database](Templates#templates-database). Simply specify the name of the template. If the destination folder is specified the template will be copied inside that folder. Examples: `nutella install basic-ruby-bot` or, with destination folder, `nutella install basic-ruby-bot my-awesome-bot`
+- `nutella install <template_folder>` Installs a template from a local file. Specify the absolute path of the  If the destination folder is specified the template will be copied inside that folder.
+- `nutella install <template_git_repo>` If the destination folder is specified the template will be copied inside that folder.
+Note: the `destination_folder` option is useful whenever you want to have multiple copies of a certain template in your project. This becomes handy if, for instance, we are trying to create two different bots from the same template. 
 
 #### start
 
