@@ -1,17 +1,18 @@
 To avoid confusion, in this page we'll describe the terminology used in the context of the nutella framework.
 
 **Table of contents**
-- [Applicaiton](Nutella-glossary#Applicaiton)
-- [Bot](Nutella-glossary#Bot)
-- [Component](Nutella-glossary#Component)
-- [Interface](Nutella-glossary#Interface)
-- [Run](Nutella-glossary#Run)
-- [Project](Nutella-glossary#Project)
-- [Template](Nutella-glossary#Template)
+- [Applicaiton](Nutella-glossary#applicaiton)
+- [Bot](Nutella-glossary#bot)
+- [Component](Nutella-glossary#component)
+- [Interface](Nutella-glossary#interface)
+- [Run](Nutella-glossary#run)
+- [Project](Nutella-glossary#project)
+- [Template](Nutella-glossary#template)
 
+***
 
 ### Application
-Same as [project]
+Same as [Project](Nutella-glossary#project)
 
 ### Bot
 A bot is a piece of software that interacts _exclusively_ with other components, not with users. This means that all inputs and outputs bots receive come from either other bots or interfaces.
