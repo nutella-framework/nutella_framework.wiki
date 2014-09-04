@@ -10,6 +10,8 @@ The nutella command line interface is used to create, run and interact with nute
 - [checkup](Nutella-Command-Line-Interface#checkup)
 - [broker](Nutella-Command-Line-Interface#broker)
 
+***
+
 #### new
 This command is used to create new projects.
 ```
