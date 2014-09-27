@@ -12,9 +12,12 @@ Completed on 8/27/2014 with release of [nutella_framework gem](https://rubygems.
 
 ### Milestone 2 - First complete nutella project
 1. ~~Develop `simple-ruby-mqtt-client`~~
-1. Use 1 to develop `nutella_lib.rb` for client side applications
+1. Use 1 to develop `nutella_lib.rb` for bots side of nutella app
 1. Use 2 to develop/refine basic-ruby-bot.
-1. Run 3 using nutella in order to test the nutella command line and the communication between components. 
+1. ~~Develop `simple-js-mqtt-client`~~
+1. Use 4 to develop `nutella_lib.js` for interface side of nutella app
+1. Use 5 to develop `basic-js-interface`.
+1. Run 3 and 6 using nutella in order to test the nutella command line and the communication between components. 
 1. Write tutorial on how to use nutella to create and run a new project
 
 
