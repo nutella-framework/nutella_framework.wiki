@@ -1,5 +1,7 @@
 This page contains a bunch of ideas about nutella and its evolution
 
+* Framework, templates, runs. Clear separation between these
+
 * Nutella libraries need to shelter bots programmers from connection and transport issues. The only exposed primitives available are`publish` and `subscribe`. Nutella clients automagically connect (and reconnect) as soon as the bot is started. nutella libraries also "split" all the logged messages and send them over the net for anybody to subscribe to them. nutella libraries import the variables shared in the `.run_config` file as soon as they start and every time the file is changed
 
 * Develop a search engine for templates. More broadly, we need to find a way of solving the problem of templates overload. How do we separate them, categorize them based on their level of completeness, language, etc etc
