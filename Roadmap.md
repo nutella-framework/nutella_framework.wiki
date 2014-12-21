@@ -51,8 +51,8 @@ The goal of this phase is to use nutella to implement a series of applications t
 1. Develop a dashboard for Helio
 
 ### Milestone 8 - roomquake
-1. Develop a RoomQuake bot
-1. Develop a roomquake dashboard
+1. ~~Develop a RoomQuake bot~~
+1. ~~Develop a roomquake dashboard~~
 
 ### Milestone 9 - wallcology
 1. same as 8...
