@@ -17,3 +17,5 @@ This page contains a bunch of ideas about nutella and its evolution
 * We should have a mailer/XMPP/notification plugin that sends us messages when stuff goes down
 
 * Find a way to have bots shared among runs
+
+* Add support for binary files upload/download/synch
