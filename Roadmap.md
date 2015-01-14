@@ -37,7 +37,8 @@ Once we have a basic communication infrastructure in place we can start developi
 
 ### Milestone 5 - protocol 2
 1. Repeat 1,2,3 for _temporal mapping_
-**WW need to have primitives in there that allow to specify the evolution of the story like in a choose your own adventure book.**
+
+**We need to have primitives in there that allow to specify the evolution of the story like in a choose your own adventure book.**
 
 ### Milestone 6 - protocol 3
 1. Repeat 1,2,3 for _monitoring/logging_
