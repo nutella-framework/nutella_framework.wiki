@@ -14,6 +14,8 @@ This page contains a bunch of ideas about nutella and its evolution
 
 * Is it possible to offer a backbone-like functionality to help front-end developers?
 
+* We should create a screencast to demonstrate collaboration to an existing project and creation of a new project as suggested in #51
+
 
 The following stuff is quite down the line and addresses issues of scalability and distribution. 
 
