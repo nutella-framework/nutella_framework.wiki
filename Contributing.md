@@ -5,8 +5,8 @@ Clone the repo, `bundle install` to take care of the dependencies and then `rake
 
 # Templates
 
-# How do I build my template?
+## How do I build my template?
 TODO
 
-# How do I get my template in the central templates repo?
+## How do I get my template in the central templates repo?
 TODO
