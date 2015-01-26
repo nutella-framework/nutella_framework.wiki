@@ -101,3 +101,12 @@ This command allows to interact with the [MQTT broker](http://en.wikipedia.org/w
 - `nutella broker set <broker hostname>` Sets the hostname of the broker to be used by nutella. Setting the hostname to `localhost` will trigger the use of the internal broker shipping with nutella.
 - `nutella broker start` Starts the broker.
 - `nutella broker stop` Stops the broker.
+
+#### template
+This command is used to generate templates. It has not been implemented yet.
+```
+nutella template create
+```
+```
+nutella template validate
+```
