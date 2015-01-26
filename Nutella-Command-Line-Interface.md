@@ -11,6 +11,7 @@ The nutella command line interface is used to create, run and interact with nute
 - [help](Nutella-Command-Line-Interface#help)
 - [checkup](Nutella-Command-Line-Interface#checkup)
 - [broker](Nutella-Command-Line-Interface#broker)
+- [template](Nutella-Command-Line-Interface#template)
 
 ***
 
@@ -61,7 +62,24 @@ This command is used to start an instance of the current project.
 ```
 nutella start [<run_id>] [<options>]
 ```
-Creates and starts an instance of the current project. If `run_id` is not specified it will be set to the project name. Once an instance of the current project has been created and started you can monitor it using [tmux](http://tmux.sourceforge.net/) simply doing `tmux attach -t <run_id>`. This will launch the tmux session associated with this particular running instance of the project. You can also access all the interfaces by pointing your browsers to 
+Creates and starts an instance of the current project. If `run_id` is not specified it will be set to the project name. Once an instance of the current project has been created and started you can monitor it using [tmux](http://tmux.sourceforge.net/) simply doing `tmux attach -t <run_id>`. This will launch the tmux session associated with this particular running instance of the project. You can also access all the interfaces by pointing your browsers to http://localhost:57880/<run_id>.
+
+##### Options: including and excluding bots
+Sometimes you don't want to start all the components of a single application but only some. Vice versa, some other times you want to start all the components but exclude only a couple.
+```
+nutella start --with=botX,botY,botZ
+nutella start -w=botX,botY,botZ
+```
+This option allows you to select the bots that you want to start. ONLY the bots in the option list will be started.
+```
+nutella start --without=botA,botB,botC
+nutella start -wo=botA,botB,botC
+```
+This option allows you to select the bots that you do NOT want to start. Nutella will start all the bots EXCEPT the ones specified in the option list.
+
+
+##### Options: sharing bots across runs
+Sometimes you need to have a bot running across all runs of an application. These particular bots are called 
 
 #### runs
 This command lists all the running instances of a certain project.
