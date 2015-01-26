@@ -62,7 +62,7 @@ This command is used to start an instance of the current project.
 ```
 nutella start [<run_id>] [<options>]
 ```
-Creates and starts an instance of the current project. If `run_id` is not specified it will be set to the project name. Once an instance of the current project has been created and started you can monitor it using [tmux](http://tmux.sourceforge.net/) simply doing `tmux attach -t <run_id>`. This will launch the tmux session associated with this particular running instance of the project. You can also access all the interfaces by pointing your browsers to http://localhost:57880/<run_id>.
+Creates and starts an instance of the current project. If `run_id` is not specified it will be set to the project name. Once an instance of the current project has been created and started you can monitor it using [tmux](http://tmux.sourceforge.net/) simply doing `tmux attach -t <run_id>` (as indicated by the command output). This will launch the tmux session associated with this particular running instance of the project. You can also access all the interfaces by pointing your browsers to `http://localhost:57880/<run_id>` (as indicated by the command output).
 
 ##### Options: including and excluding bots
 Sometimes you don't want to start all the components of a single application but only some. Vice versa, some other times you want to start all the components but exclude only a couple.
@@ -75,11 +75,21 @@ This option allows you to select the bots that you want to start. ONLY the bots 
 nutella start --without=botA,botB,botC
 nutella start -wo=botA,botB,botC
 ```
-This option allows you to select the bots that you do NOT want to start. Nutella will start all the bots EXCEPT the ones specified in the option list.
-
+This option allows you to select the bots that you do NOT want to start. nutella will start all the bots EXCEPT the ones specified in the option list.
 
 ##### Options: sharing bots across runs
-Sometimes you need to have a bot running across all runs of an application. These particular bots are called 
+Sometimes you need to have a bot running across all runs of a particular project. These bots are called _project bots_. To start a bot as a project bot you need to add it to the `project_bots` array in the `nutella.json` file inside the project. Your `nutella.json` file should look something like this:
+```json
+{
+  "name": "my_project",
+  "version": "0.1.0",
+  "nutella_version": "0.3.0",
+  "type": "project",
+  "description": "A quick description of your project",
+  "project_bots": ["botA", "botB"]
+}
+```
+This will tell nutella to start `botA` and `botB` only once for all instances (runs) of a certain project. You can monitor these special bots by doing `tmux attach-session -t <project_name>-project-bots` as indicated by the command output. Project bots are not affected by the `--with / -w` and `--without / -wo` options.
 
 #### runs
 This command lists all the running instances of a certain project.
