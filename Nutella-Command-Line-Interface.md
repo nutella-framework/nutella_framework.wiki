@@ -77,6 +77,8 @@ nutella start -wo=botA,botB,botC
 ```
 This option allows you to select the bots that you do NOT want to start. nutella will start all the bots EXCEPT the ones specified in the option list.
 
+Note that you can only use `--with / -w` and `--without / -wo` exclusively.
+
 ##### Options: sharing bots across runs
 Sometimes you need to have a bot running across all runs of a particular project. These bots are called _project bots_. To start a bot as a project bot you need to add it to the `project_bots` array in the `nutella.json` file inside the project. Your `nutella.json` file should look something like this:
 ```json
