@@ -3,6 +3,8 @@ The nutella command line interface is used to create, run and interact with nute
 **Commands**
 - [new](Nutella-Command-Line-Interface#new)
 - [install](Nutella-Command-Line-Interface#install)
+- [dependencies](Nutella-Command-Line-Interface#dependencies)
+- [compile](Nutella-Command-Line-Interface#compile)
 - [start](Nutella-Command-Line-Interface#start)
 - [runs](Nutella-Command-Line-Interface#runs)
 - [stop](Nutella-Command-Line-Interface#stop)
@@ -40,12 +42,26 @@ Installs a template from a remote git repository. Specify the URL of the git rep
 
 Note: the `<destination_folder>` option is useful whenever you want to have multiple copies of a certain template in your project. This becomes handy if, for instance, we are trying to create two different bots from the same template. Example: `nutella install basic-ruby-bot my-awesome-bot` and `nutella install basic-ruby-bot my-awesome-bot-2`.
 
+#### dependencies
+This command is used to download and install all the dependencies for all the actors (bots and interfaces) in the project.
+```
+nutella dependencies
+```
+This command simply executes the `dependencies` scripts for all the actors (bots and interfaces) in the current project.
+
+#### compile
+This command is used to compile all the actors (bots and interfaces) in the project
+```
+nutella compile
+```
+This command simply executes the `compile` scripts for all the actors (bots and interfaces) in the current project.
+
 #### start
 This command is used to start an instance of the current project.
 ```
-nutella start [<run_id>]
+nutella start [<run_id>] [<options>]
 ```
-Creates and starts an instance of the current project. If `run_id` is not specified it will be set to the project name. The command will compile (if necessary) and start all the bots in the project (by executing their `dependencies`, `compile` and `startup` scripts) together with the internal broker (if used). Once an instance of the current project has been created and started you can monitor it using [tmux](http://tmux.sourceforge.net/) simply doing `tmux attach -t <run_id>`. This will launch the tmux session associated with this particular running instance of the project.
+Creates and starts an instance of the current project. If `run_id` is not specified it will be set to the project name. Once an instance of the current project has been created and started you can monitor it using [tmux](http://tmux.sourceforge.net/) simply doing `tmux attach -t <run_id>`. This will launch the tmux session associated with this particular running instance of the project. You can also access all the interfaces by pointing your browsers to 
 
 #### runs
 This command lists all the running instances of a certain project.
@@ -56,7 +72,7 @@ Shows the list of all the running instances (i.e. runs) for the current project.
 
 
 ```
-nutella runs --all
+nutella runs all
 ```
 Shows the list of all instances of _all projects_ associated with nutella.
 
