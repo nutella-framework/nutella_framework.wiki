@@ -34,9 +34,9 @@ Once we have a basic communication infrastructure in place we can start developi
 1. Add logging support to nutella client libraries. Broadcasts logs to the right channels so that the bot can collect them and store them.
 
 ### Milestone 0.5 - Monitoring
-1. Develop a monitoring infrastructure which allows to detect actors that are alive. (We'll have to see if we can tap into the ping built into MQTT or if we have to run our own.)
-1. Develop a framework monitoring interface/dashboard where we can see which actors are alive/connected and where you can specify actions in case of failure
-1. Eventually add support to nutella client libraries to send out ping messages to our bot.
+1. Develop a framework monitoring bot that stores the piping of the whole application (who's subscribed to what) and which actors are alive and which are not. (We'll have to see if we can tap into the ping built into MQTT or if we have to run our own.)
+1. Develop a framework monitoring interface/dashboard where we can see which actors are alive/connected and where you can specify actions in case of failure. This interface should also show the piping of the whole application.
+1. Add support to nutella client libraries to send out ping messages and notify when they subscribe.
 
 ### Milestone 0.6 - RoomPlaces
 1. Develop a framework bot that stores the position of all resources and the classroom configuration.
