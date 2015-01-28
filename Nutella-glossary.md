@@ -30,4 +30,4 @@ A nutella project is simply a collection of components stitched together.
 A run is an instance of a particular nutella project. Runs are useful whenever we want to run the same project (or )
 
 ### Template
-A template is simply a collection of boilerplate code that simplifies a certain task.
+A template is simply a collection of boilerplate code that simplifies a certain task. If you want to know more about templates, read the [templates wiki page](https://github.com/nutella-framework/nutella_framework/wiki/Templates).
