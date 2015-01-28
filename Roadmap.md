@@ -35,7 +35,7 @@ Once we have a basic communication infrastructure in place we can start developi
 
 ### Milestone 0.5 - Monitoring
 1. Develop a monitoring infrastructure which allows to detect actors that are alive. (We'll have to see if we can tap into the ping built into MQTT or if we have to run our own.)
-1. Develop a framework monitoring interface/dashboard where we can see which actors are alive/connected
+1. Develop a framework monitoring interface/dashboard where we can see which actors are alive/connected and where you can specify actions in case of failure
 1. Eventually add support to nutella client libraries to send out ping messages to our bot.
 
 ### Milestone 0.6 - RoomPlaces
