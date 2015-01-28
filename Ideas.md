@@ -7,6 +7,8 @@ This page contains a bunch of ideas about nutella and its evolution
  * Is it possible to offer a backbone-like functionality to help front-end developers?
  * We need to hook up `nutella.store` to mongo. How?
 
+
+## In a galaxy far far away...
 The following stuff is quite down the line and addresses issues of scalability and distribution. 
 
 * Develop a search engine for templates. More broadly, we need to find a way of solving the problem of templates overload. How do we separate them, categorize them based on their level of completeness, language, etc etc
