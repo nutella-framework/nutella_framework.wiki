@@ -20,43 +20,51 @@ Completed on 8/27/2014 with release of [nutella_framework gem](https://rubygems.
 1. ~~Run 3 and 6 using nutella in order to test the nutella command line and the communication between components.~~
 1. Write tutorial on how to use nutella to create and run a new project
 
-
-### Milestone 3 - nutellification
-1. Nutellify the Toronto stack and demonstrate how nutella works for running and monitoring a collection of bots
-1. Write tutorial on how to "nutellify" stuff
-
-
-## Phase 2
-Once we have a basic communication infrastructure in place we can start developing the higher level functions. The goal of this phase is to have a basic implementation of the nutella protocol and libraries.
-
-### Milestone 4 - protocol 1
-1. Develop _space mapping_ portion of nutella protocol
-1. Enrich nutella client libraries to deal with space mapping protocol
-1. Develop space mapper bot
-
-
-### Milestone 5 - protocol 2
-1. Repeat 1,2,3 for _temporal mapping_
-
-**We need to have primitives in there that allow to specify the evolution of the story like in a choose your own adventure book.**
-
-### Milestone 6 - protocol 3
-1. Repeat 1,2,3 for _monitoring/logging_
-
-
-## Phase 3
-The goal of this phase is to use nutella to implement a series of applications to test and refine its funtionality.
-
-### Milestone 7 - helioroom
-1. Finish HelioRoom.js client
-1. Develop a dashboard for Helio
-
-### Milestone 8 - roomquake
+### Milestone 3 - roomquake
 1. ~~Develop a RoomQuake bot~~
 1. ~~Develop a roomquake dashboard~~
 
-### Milestone 9 - wallcology
-1. same as 8...
 
-### Milestone 10 - the hunger games
-1. Develop a dashboard
+## Phase 2
+Once we have a basic communication infrastructure in place we can start developing the higher level functions. The goal of this phase is to have a basic implementation of all parts of the nutella protocol and libraries.
+
+### Milestone 0.4 - Logging
+1. Create a framework logging bot. Collects logs from all actors and handles the storing and retrieval/filtering. 
+1. Create a framework logging filtering interface. Provides an interface that allows you to analyze and filter logs in real time.
+1. Add logging support to nutella client libraries. Broadcasts logs to the right channels so that the bot can collect them and store them.
+
+### Milestone 0.5 - Monitoring
+1. Develop a monitoring infrastructure which allows to detect actors that are alive. (We'll have to see if we can tap into the ping built into MQTT or if we have to run our own.)
+1. Develop a framework monitoring interface/dashboard where we can see which actors are alive/connected
+1. Eventually add support to nutella client libraries to send out ping messages to our bot.
+
+### Milestone 0.6 - RoomPlaces
+1. Develop a framework bot that stores the position of all resources and the classroom configuration.
+1. Develop a framework interface to specify the classroom configuration and tracked resources.
+1. Add support to nutella client libraries for location. Setting and retrieving of location, via subscription or not. Access to room configuration.
+
+### Milestone 0.7 - RoomCast
+1. Develop a framework bot that stores what application is running in which display
+1. Develop the interface running on each display (possibly an extension of the current nutella main interface) that provides "display login" functionality and allows to launch applications passing then the screen id. 
+1. Add support to nutella client libraries for screen id so that people can display different content based on this parameter.
+1. Develop admin interface that shows what is running on each display and allows for parental control.
+
+### Milestone 0.8 - Overarching narrative
+1. Develop a framework interfaces that allows to specify the narrative for each project. We need to have primitives in there that allow to specify the evolution of the story like in a choose your own adventure book (e.g. forks, subplots,...)
+1. Develop a framework bot that stores the plot for each project
+1. Add support for narrative phases in nutella libraries.
+
+
+
+## Phase 3
+The goal of this phase is to use nutella to implement a series of applications to test and refine its functionality.
+
+###  wallcology
+1. TBD
+
+###  helioroom
+1. TBD
+
+### the hunger games
+1. TBD
+1. Develop a dashboard for configuration!
