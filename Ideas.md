@@ -13,6 +13,8 @@ The following stuff is quite down the line and addresses issues of scalability a
 
 * Develop a search engine for templates. More broadly, we need to find a way of solving the problem of templates overload. How do we separate them, categorize them based on their level of completeness, language, etc etc
 
+* People should be able to create projects using "recipes" or lists of templates they would like. Not sure this is really needed. Need to think more about it
+
 * Provide support for scalability. Nutella is designed to launch a number of different _runs_ for the same project with `nutella start <runid>. This is all cool and great except when we serve the runs via a website we'll need to have high availability and we'll need multiple instances of nutella with a load balancer in front of them. In order to keep them synched we'll need to use a shared DB of _runs_.
 
 * Provide support for distribution of bots. Right now we are assuming all the bots are running in a single machine. What happens to bots running on a different device? We need to be able to provide some management facilities for those (and we will) but we are talking more something along the lines of running nutella in each one of these devices and running the command on one device will sync to a centralized (or distributed) DB. This will introduce quite a bit of complexity. This is very low priority at the moment.
