@@ -102,7 +102,8 @@ Shows the list of all the running instances (i.e. runs) for the current project.
 
 
 ```
-nutella runs all
+nutella runs --all
+nutella runs -a
 ```
 Shows the list of all instances of _all projects_ associated with nutella.
 
@@ -133,10 +134,12 @@ This command allows to interact with the [MQTT broker](http://en.wikipedia.org/w
 - `nutella broker stop` Stops the broker.
 
 #### template
-This command is used to generate templates. It has not been implemented yet.
+This command is used to generate and validate templates.
 ```
-nutella template create
+nutella template create <your_template_name>
 ```
+Will prompt you with a series of choices that will guide you through the generation of a nutella template.
 ```
-nutella template validate
+nutella template validate <your_template_dir>
 ```
+It will validate a template contained in a certain folder.
