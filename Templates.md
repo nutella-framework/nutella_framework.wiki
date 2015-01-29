@@ -1,5 +1,5 @@
 ## What is a template
-A template is simply a folder containing a `nutella.json` file which contains all the information necessary to us the template. This information includes:
+A template is simply a folder containing a `nutella.json` file which contains all the information necessary to use the template. This information includes:
 - template name (mandatory, unique if in nutella repo)
 - template version (mandatory)
 - template type (mandatory): `bot` or `interface` for now
