@@ -32,6 +32,7 @@ Once we have a basic communication infrastructure in place we can start developi
 1. Create a framework logging bot. Collects logs from all actors and handles the storing and retrieval/filtering. 
 1. Create a framework logging filtering interface. Provides an interface that allows you to analyze and filter logs in real time.
 1. Add logging support to nutella client libraries. Broadcasts logs to the right channels so that the bot can collect them and store them.
+1. Provide facilities to generate and handle requests and to publish and subscribe to channels.
 
 ### Milestone 0.5 - Monitoring
 1. Develop a framework monitoring bot that stores the piping of the whole application (who's subscribed to what) and which actors are alive and which are not. (We'll have to see if we can tap into the ping built into MQTT or if we have to run our own.)
