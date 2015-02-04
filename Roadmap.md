@@ -56,6 +56,12 @@ Once we have a basic communication infrastructure in place we can start developi
 1. Add support for narrative phases in nutella libraries.
 
 
+## Miscellanea
+1. Update the MQTT clients to make them resilient to disconnects. Anything above the mqtt clients doesn't have to worry about being connected, they are going to be. Period.
+1. Finalize the nutella libraries to support multiplexing of req/res and pub/sub on the same channel and sync/async, whenever permitted by the language.
+1. Support FULLY: Ruby, Swift, JavaScript (web & node), Java.
+1. All of these taken together should provide stable core functionalities on top of which we can build
+
 
 ## Phase 3
 The goal of this phase is to use nutella to implement a series of applications to test and refine its functionality.
