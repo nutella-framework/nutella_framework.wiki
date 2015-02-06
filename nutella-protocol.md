@@ -1,9 +1,11 @@
+**Note: at the moment we are looking to fully support only Ruby (bots), JavaScript (bots/interfaces) and Swift (bots)**
+
 This page describes what the nutella protocol is and some guideline for implementing it into language-specific libraries. The nutella protocol is composed of several modules:
 
-* [nutella.net](nutella-protocol#nutella.net)
-* [nutella.persist](nutella-protocol#nutella.persistz)
-* [nutella.log](nutella-protocol#nutella.log)
-* [nutella.location](nutella-protocol#nutella.location)
+* [nutella.net](nutella-protocol#nutellanet)
+* [nutella.persist](nutella-protocol#nutella.persist)
+* [nutella.log](nutella-protocol#nutellalog)
+* [nutella.location](nutella-protocol#nutellalocation)
 
 # nutella.net
 nutella offers both a pull strategy to retrieve information (i.e. request/response) and a push strategy (i.e. publish/subscribe). 
