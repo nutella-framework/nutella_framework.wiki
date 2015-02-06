@@ -3,7 +3,7 @@
 This page describes what the nutella protocol is and some guideline for implementing it into language-specific libraries. The nutella protocol is composed of several modules:
 
 * [nutella.net](nutella-protocol#nutellanet)
-* [nutella.persist](nutella-protocol#nutella.persist)
+* [nutella.persist](nutella-protocol#nutellapersist)
 * [nutella.log](nutella-protocol#nutellalog)
 * [nutella.location](nutella-protocol#nutellalocation)
 
