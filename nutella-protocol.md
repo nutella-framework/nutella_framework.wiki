@@ -36,7 +36,7 @@ All messages are in JSON. The protocol imposes minimal mandatory fields. For the
 
 Where `req_res_id` must be a unique-ish string or a number among the request/response pair. `req_res_id` is shared among the request/response pair and is the way request and response messages are paired together. `client_id` is the unique-ish identifier of the client. `type` can only be either `request` or `response`. Finally, each request can (optionally) carry a `payload` which can be an arbitrary JSON object.
 
-* Publish: {"from":"client_id", "any":"other", "key":"value", "pair": "you", "would":"like"}
+* Publish: `{"from":"client_id", "any":"other", "key":"value", "pair": "you", "would":"like"}`
 
 Messages sent with publish only require the `client_id`.
 
