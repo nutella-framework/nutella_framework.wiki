@@ -1,6 +1,22 @@
-**Note: at the moment we are looking to fully support only Ruby (bots), JavaScript (bots/interfaces) and Swift (bots)**
+This page describes the _nutella protocol_ together with some guidelines for designing language-specific libraries that implement the protocol. **At the moment of writing we are looking to fully support Ruby, JavaScript and Swift** The nutella protocol has some core components and several modules. Let's start by looking at the core components.
 
-This page describes what the nutella protocol is and some guideline for implementing it with language-specific libraries. The nutella protocol is composed of several modules:
+# Core nutella API
+The core nutella API allows developers to configure a set of parameters that are used by all the modules of the protocol below.
+```
+init()
+```
+The first thing someone using a nutella library needs to do is to call the `init` method. This method initializes the nutella library, connects to the broker, sets the name of the component,... Depending on the language and the platform the the values of `broker`, `run_id` and `component_name` will be retrieved automatically or entered manually by users. So far we have three possible scenarios
+* Bots (any language):
+* Interfaces launched via (JS)
+
+```javascript
+login(username)
+logout()
+```
+
+***
+# nutella protocol modules
+Now that we covered the core nutella protocol we can dive into it's modules.
 
 * [nutella.net](nutella-protocol#nutellanet)
 * [nutella.persist](nutella-protocol#nutellapersist)
