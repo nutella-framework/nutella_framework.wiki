@@ -1,22 +1,30 @@
-This page describes the _nutella protocol_ together with some guidelines for designing language-specific libraries that implement the protocol. **At the moment of writing we are looking to fully support Ruby, JavaScript and Swift** The nutella protocol has some core components and several modules. Let's start by looking at the core components.
+This page describes the nutella protocol together with some guidelines for designing language-specific libraries that implement the protocol. The nutella protocol is composed of a core and several modules that implement specific functionalities. 
+
+**Note 1: At the moment of writing we are looking to fully support Ruby, JavaScript and Swift** 
+
+_Note 2: Portion of this specification written in italic are not yet finalized so take them with a grain of salt_
+
 
 # Core nutella API
-The core nutella API allows developers to configure a set of parameters that are used by all the modules of the protocol below.
+The core nutella API allows developers to configure a set of parameters that are used by all the other protocol modules.
 ```
-init()
+nutella.init( broker_hostname, run_id, component_id )
 ```
-The first thing someone using a nutella library needs to do is to call the `init` method. This method initializes the nutella library, connects to the broker, sets the name of the component,... Depending on the language and the platform the the values of `broker`, `run_id` and `component_name` will be retrieved automatically or entered manually by users. So far we have three possible scenarios
-* Bots (any language):
-* Interfaces launched via (JS)
+The first thing someone using a nutella library needs to do is to call the `init` method to initialize the nutella library, connect to the MQTT broker, set the `run_id` and the `component_id`. Depending on the language and the platform the the values of these parameters can be retrieved in different ways. So far we have three possible scenarios: 
 
-```javascript
-login(username)
-logout()
+* For bots, the `broker_hostname` and the `run_id` are passed as command line parameters while the component_id is the name of the bot itself (extracted from the folder name). 
+* _For web interfaces, all the parameters are passed as query parameters either by the main interface or by the RoomCast app skeleton._ 
+* _For native interfaces, all the parameters are passed either as query parameters in the custom URL scheme, or by the roomCast app skeleton._
+
 ```
+nutella.set_resource_id( resource_id ) # for us Ruby lovers
+nutella.setResourceId(resourceId) # for all of you JavaScript fans
+```
+
 
 ***
 # nutella protocol modules
-Now that we covered the core nutella protocol we can dive into it's modules.
+Now that we covered the core nutella APIs we can dive into the specific modules.
 
 * [nutella.net](nutella-protocol#nutellanet)
 * [nutella.persist](nutella-protocol#nutellapersist)
@@ -24,6 +32,7 @@ Now that we covered the core nutella protocol we can dive into it's modules.
 * [nutella.location](nutella-protocol#nutellalocation)
 
 # nutella.net
+This module handles all the communication
 nutella offers both a pull strategy to retrieve information (i.e. request/response) and a push strategy (i.e. publish/subscribe). 
 
 ## Methods in nutella.net
