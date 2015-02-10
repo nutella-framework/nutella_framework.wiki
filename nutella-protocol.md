@@ -76,6 +76,7 @@ Publish
 ```json
 {
   "from": "client_id", 
+  "type": "publish",
   "payload": {}
 }
 ```
