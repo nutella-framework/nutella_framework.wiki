@@ -1,6 +1,6 @@
-This page describes the nutella protocol together with some guidelines for designing language-specific libraries that implement the protocol. The nutella protocol is composed of a core and several modules that implement specific functionalities. 
+The nutella protocol is composed of a core and several modules that implement specific functionalities. This page describes the nutella protocol together with some guidelines for designing language-specific libraries that implement the protocol. It's important to point out that each language specific nutella library, should follow the style and the conventions that are customary in that specific language while striving to implement all the APIs outlined here and maintaining consistency across languages.
 
-**Note 1: At the moment of writing we are looking to fully support Ruby, JavaScript and Swift** 
+**Note 1: At the moment of writing we are looking to fully support Ruby ([nutella_lib.rb](https://github.com/nutella-framework/nutella_lib.rb)), JavaScript ([nutella_lib.js](https://github.com/nutella-framework/nutella_lib.js)) and Swift ([nutella_lib.swift](https://github.com/nutella-framework/nutella_lib.swift))** 
 
 _Note 2: Portion of this specification written in italic are not yet finalized so take them with a grain of salt_
 
@@ -18,11 +18,11 @@ The first thing someone using a nutella library needs to do is to call the `init
 
 ```
 nutella.set_resource_id( resource_id ) # for us Ruby lovers
-nutella.setResourceId(resourceId) # for all of you JavaScript fans
+
+nutella.setResourceId(resourceId) // for all of you JavaScript fans
 ```
+This method is used to set the resource_id whenever a component has multiple instances. For instance, an interface could be running at the same time on multiple resources (i.e. devices). Each one of them needs to be identified by other components in order to manage proper communication.
 
-
-***
 # nutella protocol modules
 Now that we covered the core nutella APIs we can dive into the specific modules.
 
@@ -32,65 +32,72 @@ Now that we covered the core nutella APIs we can dive into the specific modules.
 * [nutella.location](nutella-protocol#nutellalocation)
 
 # nutella.net
-This module handles all the communication
-nutella offers both a pull strategy to retrieve information (i.e. request/response) and a push strategy (i.e. publish/subscribe). 
+This module handles all the communication of a certain component with the rest of the application. nutella offers both a pull strategy to retrieve information (i.e. request/response) and a push strategy (i.e. publish/subscribe). 
 
-## Methods in nutella.net
-Each nutella.net library should offer the following methods (whenever possible):
+## APIs
+1. `nutella.net.subscribe(channel, callback(message, component_id, resource_id))`
+1. `nutella.net.subscribe(filter, callback(message, channel, component_id, resource_id))`
+1. `nutella.net.unsubscribe(channel/filter)`
+1. `nutella.net.publish(channel, message)`
+1. `nutella.net.sync_request(channel, request)`
+1. `nutella.net.async_request(channel, request, callback(response))`
+1. `nutella.net.handle_requests(channel, callback(request, component_id, resource_id))`
 
-1. `subscribe(channel, callback(message, component_id, resource_id))`
-1. `subscribe(filter, callback(message, channel, component_id, resource_id))`
-1. `unsubscribe(channel/filter)`
-1. `publish(channel, message)`
-1. `sync_request(channel, request)`
-1. `async_request(channel, request, callback(response))`
-1. `handle_requests(channel, callback(request, component_id, resource_id))`
-
-All the methods handle messages in an _asynchronous_ way, except for `synch_request` that does not. This doesn't mean that the methods themselves are asynchronous. For instance, `subscribe(channel, callback(message))` will register a callback that will be asynchronously fired whenever a message is received. However the method itself could be synchronous or asynchronous, meaning that `subscribe` could not return until the subscription is successful or it could return immediately and fire a callback whenever the subscription completes successfully.  
-
-The language specific library should follow the behavior that is customary in the language but should strive to support the sets of methods described above.
+All the methods handle messages in an **asynchronous** way, except for `synch_request` that does not. This doesn't mean that the methods themselves must be asynchronous. For instance, `nutella.net.subscribe` will register a callback that will be asynchronously fired whenever a message is received. However the method itself could be synchronous or asynchronous, meaning that `subscribe` could not return until the subscription is successful or it could return immediately and fire a callback whenever the subscription completes successfully. nutella doesn't impose any restrictions on this.  
 
 ## Channels
-One of the goals of the nutella library is to isolate each run from the others. This means that whenever calling one of the methods above, nutella will pad the specified `channel` with the `run_id`. For instance, if in my bot code I call:
+One of the goals of the nutella library is to isolate each run from the others. This means that whenever calling one of the methods above, nutella will "pad" the specified `channel` with the `run_id`. For instance, if in my bot code I call:
 ```ruby
-subscribe( "my_channel", lambda{|message| # Do something with message}
+subscribe( "my_channel", lambda do |message| 
+  do_something_with( message )
+end)
 ```
-nutella will actually subscribe to channel "my_run_id/my_channel" in order to keep all the communication isolated by `run_id`. This has also the advantage that, if I want to listen to all the channels in a run, all I have to do is subscribe to channel `my_run_id/#`.
+nutella will actually subscribe to channel "run_id/my_channel" in order to keep all the communication of this run isolated from all other runs. This has also the advantage that, if I want to listen to all the channels in a run, all I have to do is subscribe to channel `my_run_id/#`.
 
 ## Messages formats
-All messages are in JSON. The protocol imposes minimal mandatory fields. For the request/response portion, the protocol specifies the following fields:
+All messages are in JSON. The protocol imposes minimal mandatory fields. 
 
-Requests 
+### Pull strategy (i.e. request/response)
+A request will look something like this:
 ```json
 {
   "id": "req_res_id",
-  "from": "client_id", 
-  "type": "request", 
-  "payload": {}
+  "from": "component_id/resource_id",
+  "type": "request",
+  "payload": {
+    "user": "defined",
+    "key-value": "pairs"
+  }
 }
 ```
-and responses
+and a response to the previous request, something like this:
 ```json
 {
   "id": "req_res_id",
-  "from": "client_id", 
+  "from": "component_id/resource_id", 
   "type": "response", 
-  "payload": {}
+  "payload": {
+    "user": "defined",
+    "key-value": "pairs"
+  }
 }
 ```
 
-Where `req_res_id` must be a unique-ish string or a number among the request/response pair. `req_res_id` is shared among the request/response pair and is the way request and response messages are paired together. `client_id` is the unique-ish identifier of the MQTT client. `type` can only be either `request` or `response`. Finally, each request can (optionally) carry a `payload` that can be an arbitrary [JSON value](http://www.json.org/).
+Where `id` must be a unique-ish string or a number that is used to identify the request/response pair. This is the way a client will know which response matches which request. `from` is composed of two portions: the `component_id` followed, if it exists, by the `resource_id`. This way of identifying the sender of a message has been borrowed from [XMPP and its resourcepart](http://tools.ietf.org/html/rfc6122#section-2.4). The `resource_id` portion of the from is optional. `type` can only be either `request` or `response` and it is self explanatory. Finally, each request can (optionally) carry a `payload` that can be an arbitrary [JSON value](http://www.json.org/).
 
-Publish
+### Push (i.e. publish/subscribe)
+A publish will look something like this:
 ```json
 {
-  "from": "client_id", 
+  "from": "component_id/resource_id", 
   "type": "publish",
-  "payload": {}
+  "payload": {
+    "user": "defined",
+    "key-value": "pairs"
+  }
 }
 ```
-where `client_id` is the unique-ish identifier of the MQTT client and payload is an optional payload that can be an arbitrary [JSON value](http://www.json.org/). 
-
+`from` and `payload` follow the same rules of request and response above, while `type` is always `publish`.
 
 # nutella.persist
 TODO
