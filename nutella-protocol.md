@@ -29,13 +29,13 @@ nutella offers both a pull strategy to retrieve information (i.e. request/respon
 ## Methods in nutella.net
 Each nutella.net library should offer the following methods (whenever possible):
 
-1. `subscribe(channel, callback(message))`
-1. `subscribe(filter, callback(message, channel))`
+1. `subscribe(channel, callback(message, component_id, resource_id))`
+1. `subscribe(filter, callback(message, channel, component_id, resource_id))`
 1. `unsubscribe(channel/filter)`
 1. `publish(channel, message)`
 1. `sync_request(channel, request)`
 1. `async_request(channel, request, callback(response))`
-1. `handle_requests(channel, callback(request))`
+1. `handle_requests(channel, callback(request, component_id, resource_id))`
 
 All the methods handle messages in an _asynchronous_ way, except for `synch_request` that does not. This doesn't mean that the methods themselves are asynchronous. For instance, `subscribe(channel, callback(message))` will register a callback that will be asynchronously fired whenever a message is received. However the method itself could be synchronous or asynchronous, meaning that `subscribe` could not return until the subscription is successful or it could return immediately and fire a callback whenever the subscription completes successfully.  
 
