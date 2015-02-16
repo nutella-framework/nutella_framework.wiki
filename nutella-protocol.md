@@ -8,11 +8,11 @@ _Note 2: Portion of this specification written in italic are not yet finalized s
 # Core nutella API
 The core nutella API allows developers to configure a set of parameters that are used by all the other protocol modules.
 ```
-nutella.init( broker_hostname, run_id, component_id )
+nutella.init(run_id, broker_hostname, component_id )
 ```
 The first thing someone using a nutella library needs to do is to call the `init` method to initialize the nutella library, connect to the MQTT broker, set the `run_id` and the `component_id`. Depending on the language and the platform the the values of these parameters can be retrieved in different ways. So far we have three possible scenarios: 
 
-* For bots, the `broker_hostname` and the `run_id` are passed as command line parameters while the component_id is the name of the bot itself (extracted from the folder name). 
+* For bots, the `run_id` and `broker_hostname` are passed as command line parameters while the component_id is the name of the bot itself (extracted from the folder name). 
 * _For web interfaces, all the parameters are passed as query parameters either by the main interface or by the RoomCast app skeleton._ 
 * _For native interfaces, all the parameters are passed either as query parameters in the custom URL scheme, or by the roomCast app skeleton._
 
