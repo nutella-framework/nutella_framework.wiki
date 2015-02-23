@@ -1,13 +1,5 @@
 This page contains a bunch of ideas about nutella and its evolution
 
-* Nutella libraries need to shelter bots programmers from connection and transport issues. The only exposed primitives available are`publish` and `subscribe`. Nutella clients automagically connect (and reconnect) as soon as the bot is started. (need to add support for this to the MQTT client libraries)
-
-* Improve storage support
- * Add support for binary files upload/download/sync
- * Is it possible to offer a backbone-like functionality to help front-end developers?
- * We need to hook up `nutella.store` to mongo. How?
-
-
 ## In a galaxy far far away...
 The following stuff is quite down the line and addresses issues of scalability and distribution. 
 
@@ -30,4 +22,12 @@ The following stuff is quite down the line and addresses issues of scalability a
 * We should have a mailer/chat/notification plugin that sends us messages when stuff goes down.
 
 * Find a way to have bots shared among runs
+
+* Nutella libraries need to shelter bots programmers from connection and transport issues. The only exposed primitives available are`publish` and `subscribe`. Nutella clients automagically connect (and reconnect) as soon as the bot is started. (need to add support for this to the MQTT client libraries)
+
+* Improve storage support
+ * Add support for binary files upload/download/sync
+ * Is it possible to offer a backbone-like functionality to help front-end developers?
+ * We need to hook up `nutella.store` to mongo. How?
+
 
