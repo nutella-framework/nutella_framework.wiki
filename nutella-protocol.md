@@ -27,6 +27,7 @@ This method is used to set the resource_id whenever a component has multiple ins
 Now that we covered the core nutella APIs we can dive into the specific modules.
 
 * [nutella.net](nutella-protocol#nutellanet)
+* [nutella.net.bin](nutella-protocol#nutellanetbin)
 * [nutella.persist](nutella-protocol#nutellapersist)
 * [nutella.log](nutella-protocol#nutellalog)
 * [nutella.location](nutella-protocol#nutellalocation)
@@ -98,6 +99,12 @@ A publish will look something like this:
 }
 ```
 `from` and `payload` follow the same rules of request and response above, while `type` is always `publish`.
+
+# nutella.net.bin
+This is the binary files counterpart of `nutella.net`. It implements the very same methods of `nutella.net` but allows binary files (i.e. images, videos, audio and any arbitrary file) to be transferred between components.
+
+TODO
+
 
 # nutella.persist
 TODO
