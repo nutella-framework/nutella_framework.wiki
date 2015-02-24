@@ -105,12 +105,13 @@ This is the binary files counterpart of `nutella.net`. It implements the very sa
 
 TODO
 
+# nutella.log
+TODO
+
 
 # nutella.persist
 TODO
 
-# nutella.log
-TODO
 
 # nutella.location
-TODO @tebemis
+TODO 
