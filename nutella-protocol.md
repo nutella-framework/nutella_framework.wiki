@@ -113,7 +113,4 @@ TODO
 TODO
 
 # nutella.location
-TODO
-
-# nutella.???
-TODO
+TODO @tebemis
