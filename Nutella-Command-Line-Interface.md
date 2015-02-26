@@ -130,8 +130,6 @@ Used to verify that all the dependencies required by nutella have been installed
 This command allows to interact with the [MQTT broker](http://en.wikipedia.org/wiki/MQTT) that nutella uses for all its communications. 
 - `nutella broker` will print out the name of the broker being used at the moment. `localhost` means that nutella is using the internal broker that ships with the framework. `[running]` means that the broker is (surprise!) running and `[stopped] means that the broker is (surprise again!) stopped.
 - `nutella broker set <broker hostname>` Sets the hostname of the broker to be used by nutella. Setting the hostname to `localhost` will trigger the use of the internal broker shipping with nutella.
-- `nutella broker start` Starts the broker. **not yet implemented**
-- `nutella broker stop` Stops the broker. **not yet implemented**
 
 #### template
 This command is used to generate and validate templates.
