@@ -128,7 +128,8 @@ In each implementation of `nutella_lib.*`, the role of these APIs is to wrap the
 nutella.log.info('Something happened here!', 12345);
 ```
 what will happen is that: first, my console will look something like this
-[[image_console_log.png]]
+
+[[image_console_log.png | height = 100px]]
 and a message will be published to the `logs` channel that looks something like this
 ```json
 {
