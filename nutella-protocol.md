@@ -148,12 +148,12 @@ Finally, Whenever you are printing to a Command Line Interface it would be nice 
 # nutella.persist
 This module of the protocol deals with storage data storage for bots while `nutella.store` helps designers of interfaces deal with their data.
 
-1. 
+Support files natively but has mongo extension
 
 **Work in progress**
 
 # nutella.store
-TODO
+This module provides all the facilities to store data to designers of interfaces. These APIs together with the right bot make up a very simple "data storage bot" that is available to interface designers. 
 
 
 # nutella.location
