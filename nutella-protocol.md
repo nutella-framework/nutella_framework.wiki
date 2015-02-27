@@ -28,8 +28,8 @@ Now that we covered the core nutella APIs we can dive into the specific modules.
 
 * [nutella.net](nutella-protocol#nutellanet)
 * [nutella.net.bin](nutella-protocol#nutellanetbin)
-* [nutella.persist](nutella-protocol#nutellapersist)
 * [nutella.log](nutella-protocol#nutellalog)
+* [nutella.persist](nutella-protocol#nutellapersist)
 * [nutella.location](nutella-protocol#nutellalocation)
 
 # nutella.net
