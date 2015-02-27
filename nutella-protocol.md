@@ -30,6 +30,7 @@ Now that we covered the core nutella APIs we can dive into the specific modules.
 * [nutella.net.bin](nutella-protocol#nutellanetbin)
 * [nutella.log](nutella-protocol#nutellalog)
 * [nutella.persist](nutella-protocol#nutellapersist)
+* [nutella.store](nutella-protocol#nutellastore)
 * [nutella.location](nutella-protocol#nutellalocation)
 
 # nutella.net
@@ -145,6 +146,13 @@ Finally, Whenever you are printing to a Command Line Interface it would be nice 
 [[image_logs_colors.png | height = 100px]]
 
 # nutella.persist
+This module of the protocol deals with storage data storage for bots while `nutella.store` helps designers of interfaces deal with their data.
+
+1. 
+
+**Work in progress**
+
+# nutella.store
 TODO
 
 
