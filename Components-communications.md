@@ -22,13 +22,41 @@ As we have seen, each component type, framework, application or run, set the fro
 
 `run`, `app` and `framework` are fixed strings that are used to disambiguate the type of components. _Maybe we don't need to make this explicit?_
 
-
-## `R <-> R` communications
-## `R <-> A` communications
-
-## `R <-> F` communications
-
-
 # Application level components
 
-# Framework level components
+# Communication matrix
+This matrix summarizes how communication between different components at different levels happens.
+
+## `R <-> R` communications
+On R level channels. Uses the standard APIs, as we have them right now.
+
+## `A <-> A` communications
+On A level channels. Uses application level APIs that publish, subscribe, request and handle requests on application level channels. 
+
+## `F <-> F` communications
+On F level channels. Uses framework level APIs that publish, subscribe, request and handle requests on framework level channels. 
+
+## `A <-> F` communications
+On A level channels. 
+
+## `R <-> A` communications
+On R level channels.
+
+## `R <-> F` communications
+On R level channels.
+F needs to use framework level APIs to down-class to R and subscribe, publish, request and handle requests on R level channels. Down-class happens via app_id and run_id which are available to the framework bots via the framework level APIs (a.k.a. Runlist wrapper).
+
+
+# Notes
+- Framework > App > run. You can always go down the encapsulation, not up. Therefore if a framework level bot wants to communicate with a run level bot it has to do it at the run level.
+- Run and app are always passed to framework bots. Encapsulate the most common operations (pub/sub) into a framework level APIs that ship with nutella so that Framework bots can use them with `require_relative`. This will preserve the encapsulation of apps. And what about the framework level interfaces???? How do they communicate with the framework bots? Can we ship those with nutella too? Yep...
+- Within apps, it's the designer responsibility to use app-level APIs properly.
+- Channels hierarchy. Channels, not from. Channel is the level 
+```
+/nutella/<framework_channel> (must be different than 'apps')
+/nutella/apps/<app_channel> (must be different than 'runs')
+/nutella/apps/runs/<run_channel> (no restriction of name)
+```
+Framework channels are used by framework level components to communicate with each other. They are only accessible to framework level APIs. 
+Application channels are used by application level components to communicate with each other. They are accessible via framework level APIs and application level APIs.
+Run channels are used by run level bots to communicate with each other. They are accessible to framework level APIs, application level APIs and run level APIs.
