@@ -8,6 +8,7 @@ Run level components exist within the context (or scope) of a single run. A run 
 Application level components exists within the context (or scope) of a single application. All runs of a certain application could potentially reference components at the application level. Let's see what communication facilities nutella makes available to application level components.
 
 ## Framework level components
+TODO: Describe this component type
 
 # Channels hierarchy
 Channels in nutella are organizes hierarchically in order to keep framework, application and run context fully separated.
@@ -77,7 +78,7 @@ Framework components need to use framework level APIs to down-class to R and sub
 - TODO
 - `publish (channel, [run_id], message)` publishes to `/nutella/app_id/+/channel` by default and to `/nutella/app_id/run_id/channel` if the `run_id` is specified. What this means is that, by default, application level components publish to all instances
 
-# Application level APIs 
+# Framework level APIs 
 - TODO
 
 
