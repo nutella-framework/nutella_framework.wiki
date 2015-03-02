@@ -1,4 +1,13 @@
-Nutella has three types of components: run (R), application (A) and framework (F). Let's see how they communicate with each other.
+# Component types
+Nutella has three types of components: run (R), application (A) and framework (F). Let's see how they communicate with each other but first let's review the characteristics of each one of them.
+
+## Run level components
+Run level components exist within the context (or scope) of a single run. A run is meant to represent an instance of an application running in a certain classroom at a certain moment. Each run level component is initialized with `app_id`, `run_id`, `component_id`. You can optionally set a `resource_id` which is used to identify on which resource a certain interface is running. This is the most common type of component and is addressed by the simple APIs that we designed already. 
+
+## Application level components
+Application level components exists within the context (or scope) of a single application. All runs of a certain application could potentially reference components at the application level. Let's see what communication facilities nutella makes available to application level components.
+
+## Framework level components
 
 # Channels hierarchy
 Channels in nutella are organizes hierarchically in order to keep framework, application and run context fully separated.
@@ -10,20 +19,6 @@ Channels in nutella are organizes hierarchically in order to keep framework, app
 Framework channels are used by framework level components to communicate with each other. They are only accessible to framework level APIs. Application channels are used by application level components to communicate with each other. They are accessible via framework level APIs and application level APIs. Run channels are used by run level bots to communicate with each other. They are accessible to framework level APIs, application level APIs and run level APIs.
 
 Note how it is always possible to go down the hierarchy but not up.
-
-# Run level components
-Run level components exist within the context (or scope) of a single run. A run is meant to represent an instance of an application running in a certain classroom at a certain moment. Each run level component is initialized with `app_id`, `run_id`, `component_id`. You can optionally set a `resource_id` which is used to identify on which resource a certain interface is running. This is the most common type of component and is addressed by the simple APIs that we designed already. 
-
-- `publish(channel, message)` publishes to `/nutella/app_id/run_id/channel` the message will have a `from` set to `app_id/run_id/component_id/[resource_id]`
-- `subscribe(channel, cb(message, from)) subscribes to `/nutella/app_id/run_id/channel`. The from will be set to something different, depending which type of component sent the message (more on this later).
-- `request(channel, request)`
-- `handle_requests(channel, callback(request, component_id, resource_id))`
-
-# Application level components
-Application level components exists within the context (or scope) of a single application. All runs of a certain application could potentially reference components at the application level. Let's see what communication facilities nutella makes available to application level components.
-- `publish (channel, [run_id], message)` publishes to `/nutella/app_id/+/channel` by default and to `/nutella/app_id/run_id/channel` if the `run_id` is specified. What this means is that, by default, application level components publish to all instances
-
-# Framework level components
 
 # From field
 As we have seen, each component type, framework, application or run, set the from field to something different. Let's recap:
@@ -70,6 +65,20 @@ On R level channels.
 Run components simply use run level APIs.
 
 Framework components need to use framework level APIs to down-class to R and subscribe, publish, request and handle requests on R level channels. Down-class happens via `app_id` and `run_id` which are available to the framework bots via the framework level APIs (a.k.a. Runlist wrapper).
+
+
+# Run level APIs 
+- `publish(channel, message)` publishes to `/nutella/app_id/run_id/channel` the message will have a `from` set to `app_id/run_id/component_id/[resource_id]`
+- `subscribe(channel, cb(message, from)) subscribes to `/nutella/app_id/run_id/channel`. The from will be set to something different, depending which type of component sent the message (more on this later).
+- `request(channel, request)`
+- `handle_requests(channel, callback(request, component_id, resource_id))`
+
+# Application level APIs 
+- TODO
+- `publish (channel, [run_id], message)` publishes to `/nutella/app_id/+/channel` by default and to `/nutella/app_id/run_id/channel` if the `run_id` is specified. What this means is that, by default, application level components publish to all instances
+
+# Application level APIs 
+- TODO
 
 
 # Notes
