@@ -82,12 +82,12 @@ All the APIs here use `snake_case` (as it's customary in Ruby) but can be easily
 ## Run level APIs
 Run level APIs include all the following methods.
 
-Main library
+### Main library
 
 - `init(broker, app_id, run_id, component_id)`. Initializes nutella in a run level component.
 - `set_resource_id(resource_id)`. Sets the resource id.
 
-Net
+### Net
 
 - `publish(channel, message)`. Publishes `message` to the run level channel `/nutella/apps/app_id/runs/run_id/channel`. 
 - `subscribe(channel, cb(message, from))`. Subscribes to the run level channel `/nutella/apps/app_id/runs/run_id/channel`. The `from` parameter in the callback is a hash (i.e. object in JavaScript, Hash in Ruby, HashMap in Java,...) containing the type of component that sent the `message` and the fields of the `from` that are set (see [above](Components-communications#from-field)).
@@ -97,12 +97,12 @@ Net
 ## Application level APIs 
 Application level APIs include all methods in run level APIs (except `init`). In addition, they provide the following methods: 
 
-Main library
+### Main library
 
 - `init(broker, app_id, component_id)`. Initializes nutella.
 - `set_resource_id(resource_id)`. Sets the resource id.
 
-Net (application level)
+### Net (application level)
 
 - `publish_to_app(channel, message)`. Publishes `message` to the app level channel `/nutella/apps/app_id/channel`. 
 - `subscribe_to_app(channel, cb(message, from))`. Subscribes to the app level channel `/nutella/apps/app_id/channel`. The `from` parameter in the callback is a hash (i.e. object in JavaScript, Hash in Ruby, HashMap in Java,...) containing the type of component that sent the `message` and the fields of the `from` that are set (see [above](Components-communications#from-field)).
@@ -110,20 +110,19 @@ Net (application level)
 - `handle_requests_on_app(channel, callback(request, from))`. Handles requests on the app level channel `/nutella/apps/app_id/channel`. 
 
 
-Net (down-graded to run level)
+### Net (down-graded to run level)
 
 - `publish_to_run(run_id, channel, message)`. Publishes `message` to the run level channel `/nutella/apps/app_id/runs/run_id/channel`.
 - `subscribe_to_run(run_id, channel, cb(message, from))`. Subscribes to the run level channel `/nutella/apps/app_id/runs/run_id/channel`. The `from` parameter in the callback is a hash (i.e. object in JavaScript, Hash in Ruby, HashMap in Java,...) containing the type of component that sent the `message` and the fields of the `from` that are set (see [above](Components-communications#from-field)).
 - `request_to_run(run_id, channel, request, cb(response))`. Makes a request to the run level channel `/nutella/apps/app_id/runs/run_id/channel`.
 - `handle_requests_on_run(run_id, channel, callback(request, from))`. Handles requests on the run level channel `/nutella/apps/app_id/runs/run_id/channel`.
 
-Net (down-graded to run level) convenience methods
+### Net (down-graded to run level) convenience methods
 
 - `publish_to_all_runs(channel, message)`. Publishes `message` to the same run level channel (`/nutella/apps/app_id/runs/+/channel`) for all `run_id`s.
 - `subscribe_to_all_runs(channel, cb(message, from))`. Subscribes to the same run level channel (`/nutella/apps/app_id/runs/+/channel`) for all `run_id`s. The `from` parameter in the callback is a hash (i.e. object in JavaScript, Hash in Ruby, HashMap in Java,...) containing the type of component that sent the `message` and the fields of the `from` that are set (see [above](Components-communications#from-field)).
 - `request_to_all_runs(channel, request, cb(response))`. Makes a request to the same run level channel (`/nutella/apps/app_id/runs/+/channel`) for all `run_id`s.
 - `handle_requests_on_all_runs(channel, callback(request, from))`. Handles requests to the same run level channel (`/nutella/apps/app_id/runs/+/channel`) for all `run_id`s.
-
 
 
 ## Framework level APIs 
