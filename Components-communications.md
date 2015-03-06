@@ -5,13 +5,13 @@ Nutella has three types of components: run (R), application (A) and framework (F
 Run level components exist within the context (or scope) of a single run. A run is meant to represent an instance of an application running in a certain classroom at a certain moment. Each run level component is initialized with `app_id`, `run_id`, `component_id`. You can optionally set a `resource_id` which is used to identify on which resource a certain interface is running. This is the most common type of component and is addressed by the simple APIs that we designed already. 
 
 ## Application level components
-Application level components exists within the context (or scope) of a single application. All runs of a certain application could potentially reference components at the application level. Let's see what communication facilities nutella makes available to application level components.
+Application level components exist within the context (or scope) of a single application. All runs of a certain application could potentially reference the same component at the application level. This also means that application level components need to be able to address multiple run level components individually if they need to. Moreover, application level components need to communicate among each other. Each application level component is initialized with `app_id` and `component_id` and, optionally, `resource_id`.
 
 ## Framework level components
-TODO: Describe this component type
+Framework level components exist within the context (or scope) of a the whole nutella framework. All applications and all runs of a certain application could potentially reference the same component at the framework level. This also means that framework level components need to be able to address multiple application level and run level components if they need to. Of course framework level components need to communicate with other framework level components. Each framework level component is initialized with `component_id` and, optionally, `resource_id`.
 
 # Channels hierarchy
-Channels in nutella are organizes hierarchically in order to keep framework, application and run context fully separated.
+The key to enablChannels in nutella are organizes hierarchically in order to keep framework, application and run context fully separated.
 ```
 /nutella/<framework_channel> (must be different than 'apps')
 /nutella/apps/<app_channel> (must be different than 'runs')
