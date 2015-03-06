@@ -77,23 +77,54 @@ Framework components need to use framework level APIs down-graded to run level c
 
 
 # APIs
-All the APIs here use snake_case (as it's customary in Ruby) but can be easily adapted to camelCase (as it is customary in JavaScript).
+All the APIs here use `snake_case` (as it's customary in Ruby) but can be easily adapted to `camelCase` (as it is customary in JavaScript). Run level and application level APIs are shipped in `nutella_lib` while framework level APIs are only available in Ruby and are shipped with the framework itself.
  
 ## Run level APIs
-- `init(broker, app_id, run_id, component_id)`
-- `publish_to_run(channel, message)`. Publishes `message` to the run level channel `/nutella/apps/<app_id>/runs/<run_id>/channel`. This API is aliased as `publish(channel, message)` for convenience.
-- `subscribe_to_run(channel, cb(message, from))`. Subscribes to the run level channel `/nutella/apps/<app_id>/runs/<run_id>/channel`. The `from` parameter in the callback is a hash (i.e. object in JavaScript, Hash in Ruby, HashMap in Java,...) containing the type of component that sent the `message` and the fields of the `from` that are set. (see above). This API is aliased as `subscribe(channel, cb(message, from))`.
-- `request_to_run(channel, request, cb(response))`. Makes a request to the run level channel `/nutella/apps/<app_id>/runs/<run_id>/channel`. This API is aliased as `request(channel, request, cb(response))`.
-- `handle_requests_on_run(channel, callback(request, from))`. Handles requests on the run level channel `/nutella/app_id/run_id/channel`. This API is aliased as `handle_requests(channel, callback(request, from))`.
+Run level APIs include all the following methods.
+
+Main library
+
+- `init(broker, app_id, run_id, component_id)`. Initializes nutella in a run level component.
+- `set_resource_id(resource_id)`. Sets the resource id.
+
+Net
+
+- `publish(channel, message)`. Publishes `message` to the run level channel `/nutella/apps/app_id/runs/run_id/channel`. 
+- `subscribe(channel, cb(message, from))`. Subscribes to the run level channel `/nutella/apps/app_id/runs/run_id/channel`. The `from` parameter in the callback is a hash (i.e. object in JavaScript, Hash in Ruby, HashMap in Java,...) containing the type of component that sent the `message` and the fields of the `from` that are set (see [above](Components-communications#from-field)).
+- `request(channel, request, cb(response))`. Makes a request to the run level channel `/nutella/apps/app_id/runs/run_id/channel`. 
+- `handle_requests(channel, callback(request, from))`. Handles requests on the run level channel `/nutella/apps/app_id/runs/run_id/channel`. 
 
 ## Application level APIs 
-- TODO
-- `publish (channel, [run_id], message)` publishes to `/nutella/app_id/+/channel` by default and to `/nutella/app_id/run_id/channel` if the `run_id` is specified. What this means is that, by default, application level components publish to all instances
+Application level APIs include all methods in run level APIs (except `init`). In addition, they provide the following methods: 
+
+Main library
+
+- `init(broker, app_id, component_id)`. Initializes nutella.
+- `set_resource_id(resource_id)`. Sets the resource id.
+
+Net (application level)
+
+- `publish_to_app(channel, message)`. Publishes `message` to the app level channel `/nutella/apps/app_id/channel`. 
+- `subscribe_to_app(channel, cb(message, from))`. Subscribes to the app level channel `/nutella/apps/app_id/channel`. The `from` parameter in the callback is a hash (i.e. object in JavaScript, Hash in Ruby, HashMap in Java,...) containing the type of component that sent the `message` and the fields of the `from` that are set (see [above](Components-communications#from-field)).
+- `request_to_app(channel, request, cb(response))`. Makes a request to the app level channel `/nutella/apps/app_id/channel`. 
+- `handle_requests_on_app(channel, callback(request, from))`. Handles requests on the app level channel `/nutella/apps/app_id/channel`. 
+
+
+Net (down-graded to run level)
+
+- `publish_to_run(run_id, channel, message)`. Publishes `message` to the run level channel `/nutella/apps/app_id/runs/run_id/channel`.
+- `subscribe_to_run(run_id, channel, cb(message, from))`. Subscribes to the run level channel `/nutella/apps/app_id/runs/run_id/channel`. The `from` parameter in the callback is a hash (i.e. object in JavaScript, Hash in Ruby, HashMap in Java,...) containing the type of component that sent the `message` and the fields of the `from` that are set (see [above](Components-communications#from-field)).
+- `request_to_run(run_id, channel, request, cb(response))`. Makes a request to the run level channel `/nutella/apps/app_id/runs/run_id/channel`.
+- `handle_requests_on_run(run_id, channel, callback(request, from))`. Handles requests on the run level channel `/nutella/apps/app_id/runs/run_id/channel`.
+
+Net (down-graded to run level) convenience methods
+
+- `publish_to_all_runs(channel, message)`. Publishes `message` to the same run level channel (`/nutella/apps/app_id/runs/+/channel`) for all `run_id`s.
+- `subscribe_to_all_runs(channel, cb(message, from))`. Subscribes to the same run level channel (`/nutella/apps/app_id/runs/+/channel`) for all `run_id`s. The `from` parameter in the callback is a hash (i.e. object in JavaScript, Hash in Ruby, HashMap in Java,...) containing the type of component that sent the `message` and the fields of the `from` that are set (see [above](Components-communications#from-field)).
+- `request_to_all_runs(channel, request, cb(response))`. Makes a request to the same run level channel (`/nutella/apps/app_id/runs/+/channel`) for all `run_id`s.
+- `handle_requests_on_all_runs(channel, callback(request, from))`. Handles requests to the same run level channel (`/nutella/apps/app_id/runs/+/channel`) for all `run_id`s.
+
+
 
 ## Framework level APIs 
 - TODO
-
-
-# Notes
-- Run and app are always passed to framework bots. Encapsulate the most common operations (pub/sub) into a framework level APIs that ship with nutella so that Framework bots can use them with `require_relative`. This will preserve the encapsulation of apps. And what about the framework level interfaces???? How do they communicate with the framework bots? Can we ship those with nutella too? Yep...
-- Within apps, it's the designer responsibility to use app-level APIs properly.
