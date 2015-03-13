@@ -33,9 +33,5 @@ The following stuff is quite down the line and addresses issues of scalability a
 
 * Nutella libraries need to shelter bots programmers from connection and transport issues. The only exposed primitives available are`publish` and `subscribe`. Nutella clients automagically connect (and reconnect) as soon as the bot is started. (need to add support for this to the MQTT client libraries)
 
-* Improve storage support
- * Add support for binary files upload/download/sync
- * Is it possible to offer a backbone-like functionality to help front-end developers?
- * We need to hook up `nutella.store` to mongo. How?
-
+* Improve storage support: add support for binary files upload/download/sync
 
