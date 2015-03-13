@@ -1,5 +1,3 @@
-To keep up with where we are at, check out our [Trello board](https://trello.com/b/mR1RRxls/nutella-development)
-
 ## Phase 1
 During this phase we will focus on getting off the ground. Having a basic version of the nutella framework and command line interface that takes care of creating new projects and running them. The goal of this phase is to have a basic connection between the nutella framework and all the bots and interfaces and start sketching the nutella libraries.
 
