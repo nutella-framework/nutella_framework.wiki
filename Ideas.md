@@ -6,7 +6,12 @@ This page contains a bunch of ideas about nutella and its evolution
 ## In a galaxy far far away...
 The following stuff is quite down the line and addresses issues of scalability and distribution. 
 
-* Languages to support in the future (in order): Java, C#, Scala, Go, Python 
+* Languages to support in the future (in order): 
+  1. Java (for bots, Processing and Android)
+  1. C# (for Unity)
+  1. Go (for bots)
+  1. Scala (for bots)
+  1. Python (for bots)
 
 * Develop a search engine for templates. More broadly, we need to find a way of solving the problem of templates overload. How do we separate them, categorize them based on their level of completeness, language, etc etc
 
