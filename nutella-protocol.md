@@ -30,7 +30,6 @@ Now that we covered the core nutella APIs we can dive into the specific modules.
 * [nutella.net.bin](nutella-protocol#nutellanetbin)
 * [nutella.log](nutella-protocol#nutellalog)
 * [nutella.persist](nutella-protocol#nutellapersist)
-* [nutella.store](nutella-protocol#nutellastore)
 * [nutella.location](nutella-protocol#nutellalocation)
 
 # nutella.net
@@ -151,10 +150,6 @@ This module of the protocol deals with storage data storage for bots while `nute
 Support files natively but has mongo extension
 
 **Work in progress**
-
-# nutella.store
-This module provides all the facilities to store data to designers of interfaces. These APIs together with the right bot make up a very simple "data storage bot" that is available to interface designers. 
-
 
 # nutella.location
 TODO 
