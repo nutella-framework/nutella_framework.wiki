@@ -1,5 +1,8 @@
 This page contains a bunch of ideas about nutella and its evolution
 
+- We should have a `nutella.store` module that provides all the facilities to store data in a backend to interface designers and developers. Something like backbone or PARSE. However not sure we need to re-invent the wheel...
+
+
 ## In a galaxy far far away...
 The following stuff is quite down the line and addresses issues of scalability and distribution. 
 
