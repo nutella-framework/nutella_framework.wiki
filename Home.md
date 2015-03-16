@@ -1,8 +1,8 @@
 The nutella command line interface is used to create, run and interact with nutella projects. The general syntax to do this is: `nutella <command> <parameters>`. In this page we are going to provide a detailed description of all available commands available in nutella.
 
 ## Commands
-- [new](Nutella-Command-Line-Interface#new)
-- [install](Nutella-Command-Line-Interface#install)
+- [new](wiki#new)
+- [install](#install)
 - [dependencies](Nutella-Command-Line-Interface#dependencies)
 - [compile](Nutella-Command-Line-Interface#compile)
 - [start](Nutella-Command-Line-Interface#start)
