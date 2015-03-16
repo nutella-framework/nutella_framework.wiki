@@ -88,7 +88,7 @@ Sometimes you need to have a bot running across all runs of a particular project
   "nutella_version": "0.3.0",
   "type": "project",
   "description": "A quick description of your project",
-  "project_bots": ["botA", "botB"]
+  "app_bots": ["botA", "botB"]
 }
 ```
 This will tell nutella to start `botA` and `botB` only once for all instances (runs) of a certain project. You can monitor these special bots by doing `tmux attach-session -t <project_name>-project-bots` as indicated by the command output. Project bots are not affected by the `--with / -w` and `--without / -wo` options.
