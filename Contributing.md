@@ -1,1 +1,0 @@
-If you want to help us build nutella, first of all thank you! Please see [this page](https://github.com/nutella-framework/docs/blob/master/contribute/index.md) for details. 
